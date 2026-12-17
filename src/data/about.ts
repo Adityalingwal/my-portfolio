@@ -1,6 +1,6 @@
 /**
  * About Me page copy — kept as typed data so content edits never touch markup.
- * Text locked Dec 2026 (job-hunt-2026/profiles-update/portfolio.md).
+ * Text updated Dec 2026.
  */
 
 export interface AboutContent {

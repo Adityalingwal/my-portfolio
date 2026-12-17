@@ -1,7 +1,7 @@
 /**
  * Work Experience page copy — kept as typed data so content edits never touch markup.
  * Layout is the tick-rule timeline from scratchpad/work-exp-v3-directions.template.html
- * (#dirK2). Text locked Dec 2026 (job-hunt-2026/profiles-update/portfolio.md).
+ * (#dirK2). Text updated Dec 2026.
  */
 
 import type { KeywordColor } from '@/components/Segments';

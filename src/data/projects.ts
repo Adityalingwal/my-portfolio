@@ -2,7 +2,7 @@
  * Personal Projects page copy — kept as typed data so content edits never
  * touch markup, mirroring src/data/experience.ts. Card look comes from
  * scratchpad/projects-directions.template.html (#dirE, "Teardown Sheets").
- * Text locked Dec 2026 (job-hunt-2026/profiles-update/portfolio.md).
+ * Text updated Dec 2026.
  */
 
 export interface EvidenceLink {
