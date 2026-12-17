@@ -1,14 +1,10 @@
-import Segments from '@/components/Segments';
 import { projectsContent } from '@/data/projects';
 
 /**
- * '/projects' — Direction E "Teardown Sheets" from
- * scratchpad/projects-directions.template.html (#dirE).
- * Each project renders as a bordered specimen sheet with mono-labeled spec
- * rows (WHAT / FEATURES / STATS / STACK / SOURCE) — Aditya reverse
- * engineers other products, so his own products are presented the same way.
- * No entrance animation by design and no hover tint on the rows; the sheet
- * layout itself carries the visual interest.
+ * '/projects' — bordered cards from Direction E "Teardown Sheets"
+ * (scratchpad/projects-directions.template.html #dirE), cut down to the short
+ * form: name, small label and status pill in the head, then one paragraph and
+ * one link. No entrance animation by design.
  */
 export default function Projects() {
   return (
@@ -23,84 +19,24 @@ export default function Projects() {
 
           <div className="sheets">
             {projectsContent.sheets.map((sheet) => (
-              <article key={sheet.id} className={`sheet accent-${sheet.accent}`}>
+              <article key={sheet.id} className="sheet">
                 <div className="sheet-head">
                   <div className="sheet-head-left">
-                    <span className="specimen">{sheet.specimen}</span>
                     <h2 className="sheet-name">{sheet.name}</h2>
                     <span className="sheet-cat">{sheet.category}</span>
                   </div>
                   <span className="live-pill">
-                    <span className="dot" aria-hidden="true" />
+                    {sheet.live && <span className="dot dot-green" aria-hidden="true" />}
                     {sheet.statusLabel}
                   </span>
                 </div>
 
-                <dl className="sheet-body">
-                  <div className="sheet-row">
-                    <dt className="sheet-label">What</dt>
-                    <dd className="sheet-val">
-                      <Segments segments={sheet.what} />
-                    </dd>
-                  </div>
-
-                  <div className="sheet-row">
-                    <dt className="sheet-label">Features</dt>
-                    <dd className="sheet-val">
-                      <ul className="bullets">
-                        {sheet.features.map((line, i) => (
-                          <li key={i}>
-                            <span className="arr">+</span>
-                            <Segments segments={line} />
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-
-                  {sheet.measured && (
-                    <div className="sheet-row">
-                      <dt className="sheet-label">Stats</dt>
-                      <dd className="sheet-val">
-                        <div className="sheet-stats">
-                          {sheet.measured.map((stat) => (
-                            <div key={stat.caption}>
-                              <b>{stat.value}</b>
-                              <span>{stat.caption}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </dd>
-                    </div>
-                  )}
-
-                  <div className="sheet-row">
-                    <dt className="sheet-label">Stack</dt>
-                    <dd className="sheet-val">
-                      <div className="stack-pills">
-                        {sheet.stack.map((tech) => (
-                          <span key={tech} className="stack-pill">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </dd>
-                  </div>
-
-                  <div className="sheet-row">
-                    <dt className="sheet-label">Source</dt>
-                    <dd className="sheet-val">
-                      <a
-                        className="ev-link"
-                        href={sheet.source.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {sheet.source.label}
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
+                <div className="sheet-val sheet-summary">
+                  <p>{sheet.text}</p>
+                  <a className="ev-link" href={sheet.source.href} target="_blank" rel="noreferrer">
+                    {sheet.source.label}
+                  </a>
+                </div>
               </article>
             ))}
           </div>

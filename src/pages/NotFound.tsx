@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 /**
  * Catch-all for unknown URLs. The Vercel rewrite serves index.html for every
  * path, so a mistyped or stale link lands here instead of the router's
- * unstyled default error screen. Same reduced shape as '/blogs': a label,
- * one sentence, and the way back.
+ * unstyled default error screen. Reduced shape: a label, one sentence, and
+ * the way back.
  */
 
 export default function NotFound() {

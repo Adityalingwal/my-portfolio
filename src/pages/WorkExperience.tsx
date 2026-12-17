@@ -1,15 +1,12 @@
-import Segments from '@/components/Segments';
 import { experienceContent } from '@/data/experience';
 
 /**
  * '/experience' — Direction K2 "The Journey, refined" from
  * scratchpad/work-exp-v3-directions.template.html (#dirK2).
  * One reading column, one left edge: a thin ink rail with horizontal ticks
- * (a ruler, not circles-on-a-line) carries the eye through three stops per
- * role — a humble, date-anchored opener, the work as plain bullets, and a
- * peak-end "punch" line as the largest text in the article. No load
- * animation by design: the page renders static. The one signature
- * interaction is the punch line's bold-span underline draw on article hover.
+ * (a ruler, not circles-on-a-line) carries the eye through each role — an
+ * intro paragraph, then the work as plain bullets. No load animation by
+ * design: the page renders static.
  */
 
 export default function WorkExperience() {
@@ -18,10 +15,7 @@ export default function WorkExperience() {
       <section className="hero exp-hero">
         <div className="story" style={{ width: '100%' }}>
           <p className="eyebrow">{experienceContent.eyebrow}</p>
-          <h1 className="page-lead">
-            {experienceContent.leadPrefix}
-            <strong>{experienceContent.leadBold}</strong>.
-          </h1>
+          <h1 className="page-lead">{experienceContent.lead}</h1>
 
           {experienceContent.entries.map((entry) => (
             <article key={entry.id} className={`journey2 co-${entry.id}`}>
@@ -47,50 +41,21 @@ export default function WorkExperience() {
 
               <div className="path2">
                 <div className="stop2">
-                  <p className="stop2-when">{entry.opener.when}</p>
-                  <p className="stop2-text">
-                    <Segments segments={entry.opener.text} />
-                  </p>
+                  <p className="stop2-text">{entry.intro}</p>
                 </div>
 
-                <div className="stop2">
-                  <p className="stop2-when">{entry.work.when}</p>
-                  <ul className="bullets">
-                    {entry.work.bullets.map((bullet, i) => (
-                      <li key={i}>
-                        <span className="arr">+</span>
-                        <Segments segments={bullet} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="stop2 end">
-                  <p className="stop2-when">
-                    {entry.end.when}
-                    {entry.end.ongoing && (
-                      <span className="live-pill">
-                        <span className="dot" aria-hidden="true" />
-                        Ongoing
-                      </span>
-                    )}
-                  </p>
-                  <p className="jr-punch">
-                    <Segments segments={entry.end.punch} />
-                  </p>
-                  {entry.end.proof && (
-                    <p className="jr-proof">
-                      <a
-                        className="ev-link"
-                        href={entry.end.proof.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {entry.end.proof.label}
-                      </a>
-                    </p>
-                  )}
-                </div>
+                {entry.bullets && (
+                  <div className="stop2">
+                    <ul className="bullets">
+                      {entry.bullets.map((bullet) => (
+                        <li key={bullet}>
+                          <span className="arr">+</span>
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </article>
           ))}

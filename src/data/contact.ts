@@ -1,6 +1,6 @@
 /**
  * Contact page copy — kept as typed data so content edits never touch markup,
- * mirroring src/data/blogs.ts / src/data/projects.ts.
+ * mirroring src/data/projects.ts.
  *
  * Only the email is shown as text, because it is the only value anyone needs to
  * read: you copy it and paste it into a mail client. The three profiles need no
@@ -41,7 +41,7 @@ export const contactContent: ContactContent = {
     {
       id: 'twitter',
       slug: 'x',
-      label: 'Twitter',
+      label: 'X',
       href: 'https://x.com/lingwal_aditya',
     },
     {

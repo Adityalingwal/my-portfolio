@@ -159,10 +159,8 @@ header {
 .site-nav li:nth-child(3):hover {
   background-image: linear-gradient(111.45deg, #ffd1a3 19.42%, #f6dcf5 73.08%);
 }
+/* Contact is the 4th pill; it keeps its green hover. */
 .site-nav li:nth-child(4):hover {
-  background-image: linear-gradient(120deg, #ffe5a6 15%, #f7dce9 78%);
-}
-.site-nav li:nth-child(5):hover {
   background-image: linear-gradient(114.41deg, #c8f2d3 20.74%, #e0f8d3 65.5%);
 }
 
@@ -323,6 +321,14 @@ header {
 .fusion-repo-link:active {
   color: #111;
 }
+/* About: the repo link sits inline at the end of the one body paragraph. */
+.about-body .fusion-repo-link {
+  display: inline;
+  margin-top: 0;
+}
+.about-status {
+  margin: 24px 0 0;
+}
 .cta-row {
   display: flex;
   gap: 16px;
@@ -369,7 +375,7 @@ header {
 
 /* ── Work Experience — "The Journey, refined" (scratchpad/work-exp-v3-directions.template.html
        #dirK2), plus the evidence link shared with the earlier Ledger
-       implementation. Also used by Personal Projects and Blogs
+       implementation. Also used by Personal Projects and the 404/error pages
        (.exp-hero / .eyebrow / .page-lead / .bullets / .ev-link /
        .live-pill / .keyword* below are shared — do not scope
        them to Work Experience only). ── */
@@ -398,7 +404,8 @@ header {
   font-weight: 700;
 }
 
-/* ── Blogs — the empty state: one label, one sentence, nothing else.
+/* ── 404 / error pages (class name kept from the old empty-state page):
+       one label, one sentence, nothing else.
        .page-lead is already full wrap width on every page now (no max-width),
        so this block only adds the one refinement worth having here: `pretty`
        wrapping keeps the last line from stranding a single word alone. Scoped
@@ -680,6 +687,9 @@ header {
   border-radius: 99px;
   background: theme('colors.orange');
 }
+.live-pill .dot.dot-green {
+  background: theme('colors.mint');
+}
 .sheet-body {
   margin: 0;
 }
@@ -717,6 +727,10 @@ header {
 }
 .sheet-val .ev-link {
   margin-top: 0;
+}
+/* Short project card: one paragraph, then one link. */
+.sheet-summary p {
+  margin: 0 0 14px;
 }
 .sheet-stats {
   display: flex;

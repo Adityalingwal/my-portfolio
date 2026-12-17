@@ -1,54 +1,32 @@
 /**
  * About Me page copy — kept as typed data so content edits never touch markup.
- * Copy is verbatim from scratchpad/redesign/portfolio_home.template.html.
+ * Text locked Dec 2026 (job-hunt-2026/profiles-update/portfolio.md).
  */
-
-export interface CurrentItem {
-  text: string;
-}
 
 export interface AboutContent {
   leadPrefix: string;
   leadName: string;
   leadSuffix: string;
-  currentTitle: string;
-  currentItems: CurrentItem[];
-  currentMore: string;
-  fusionTitle: string;
-  fusionBodyPrefix: string;
-  fusionName: string;
-  fusionBodySuffix: string;
-  fusionLinkLabel: string;
-  fusionHref: string;
-  cta: string;
-  ctaHref: string;
+  /** Body paragraph, split around the highlighted "Umi" keyword. */
+  bodyPrefix: string;
+  bodyKeyword: string;
+  bodySuffix: string;
+  umiLinkLabel: string;
+  umiHref: string;
+  /** Pill under the paragraph (green dot). */
+  status: string;
 }
 
 export const aboutContent: AboutContent = {
   leadPrefix: 'Hi, I am ',
   leadName: 'Aditya Lingwal',
-  leadSuffix: ', an AI engineer who loves to research and reverse engineer great products.',
-  currentTitle: 'Currently',
-  currentItems: [
-    {
-      text: 'studying Claude Code’s agentic architecture to understand how its systems are engineered',
-    },
-    {
-      text: 'reverse engineering how Wispr Flow built its full voice pipeline',
-    },
-    {
-      text: 'decoding how Conductor orchestrates multiple coding agents in parallel',
-    },
-  ],
-  currentMore: 'and many more...',
-  fusionTitle: 'What it led to',
-  fusionBodyPrefix:
-    'After using so many AI coding tools, I kept noticing a pattern: one model alone can miss things. So I built ',
-  fusionName: 'Fusion',
-  fusionBodySuffix:
-    ' — an open-source Claude Code plugin that makes Claude and GPT plan your hardest tasks together. You catch more, miss less, and get one stronger plan.',
-  fusionLinkLabel: 'Click here to try Fusion',
-  fusionHref: 'https://github.com/Adityalingwal/Fusion',
-  cta: "Let's talk",
-  ctaHref: '/contact',
+  leadSuffix: ', an AI engineer who loves designing and building AI products.',
+  bodyPrefix:
+    'These days, figuring out a new interface to work with AI, where voice, text, and visuals come together. Progress so far: ',
+  bodyKeyword: 'Umi',
+  bodySuffix:
+    ', a personal voice assistant for your Mac. Ask about anything on your screen, and it explains with voice, pointers, and drawings. ',
+  umiLinkLabel: 'See Umi on GitHub',
+  umiHref: 'https://github.com/Adityalingwal/umi',
+  status: 'OPEN TO AI ENGINEER ROLES',
 };

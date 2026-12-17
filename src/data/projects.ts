@@ -1,34 +1,23 @@
 /**
  * Personal Projects page copy — kept as typed data so content edits never
- * touch markup, mirroring src/data/experience.ts. Copy is verbatim from
+ * touch markup, mirroring src/data/experience.ts. Card look comes from
  * scratchpad/projects-directions.template.html (#dirE, "Teardown Sheets").
+ * Text locked Dec 2026 (job-hunt-2026/profiles-update/portfolio.md).
  */
-import type { KeywordColor, TextSegment } from '@/components/Segments';
 
 export interface EvidenceLink {
   label: string;
   href: string;
 }
 
-export interface SheetStat {
-  value: string;
-  caption: string;
-}
-
-/** Accent that drives the STATS underline color. */
-export type SheetAccent = 'pink' | 'mint';
-
 export interface ProjectSheet {
-  id: 'stayfree' | 'brand-visibility';
-  specimen: string;
+  id: 'umi' | 'stayfree' | 'fusion' | 'brand-visibility';
   name: string;
   category: string;
   statusLabel: string;
-  accent: SheetAccent;
-  what: TextSegment[];
-  features: TextSegment[][];
-  measured?: SheetStat[];
-  stack: string[];
+  /** Shows the green dot inside the status pill (work in progress). */
+  live?: boolean;
+  text: string;
   source: EvidenceLink;
 }
 
@@ -45,101 +34,47 @@ export const projectsContent: ProjectsContent = {
   leadBold: 'in my own time',
   sheets: [
     {
-      id: 'stayfree',
-      specimen: 'Specimen 01',
-      name: 'StayFree',
-      category: 'macOS voice dictation app',
-      statusLabel: 'Shipped',
-      accent: 'pink',
-      what: [
-        {
-          text: 'Press and hold the ',
-        },
-        { text: 'Option key', keyword: 'blue' as KeywordColor },
-        { text: ', speak naturally in ' },
-        { text: 'English or Hinglish', keyword: 'pink' as KeywordColor },
-        { text: ', then release — your words appear in whatever app you’re using on your Mac.' },
-      ],
-      features: [
-        [
-          {
-            text: 'Near-instant dictation for short and long thoughts — 30 seconds of speech takes around ',
-          },
-          { text: '300–400ms', keyword: 'blue' as KeywordColor },
-          { text: ' to transcribe, while a full minute takes ' },
-          { text: 'less than a second.' },
-        ],
-        [
-          {
-            text: 'The quantized speech model behind StayFree uses around ',
-          },
-          { text: '112 MB', keyword: 'pink' as KeywordColor },
-          { text: ' of memory during dictation.' },
-        ],
-        [
-          {
-            text: 'Works ',
-          },
-          { text: 'offline', keyword: 'mint' as KeywordColor },
-          { text: ' and keeps your speech ' },
-          { text: 'private — transcription happens locally on your Mac, with no cloud service involved.' },
-        ],
-        [
-          {
-            text: 'StayFree automatically detects ',
-          },
-          { text: 'microphone changes', keyword: 'coral' as KeywordColor },
-          { text: ' and Bluetooth connections, so you can keep speaking without changing settings.' },
-        ],
-        [
-          {
-            text: 'Speak in ',
-          },
-          { text: 'English', keyword: 'blue' as KeywordColor },
-          { text: ', ' },
-          { text: 'Hinglish', keyword: 'pink' as KeywordColor },
-          { text: ', or a mix of both — StayFree transcribes your words in the same language and style.' },
-        ],
-      ],
-      stack: ['Electron', 'TypeScript', 'React', 'AudioWorklet'],
+      id: 'umi',
+      name: 'Umi',
+      category: 'VOICE ASSISTANT FOR MAC',
+      statusLabel: 'In progress',
+      live: true,
+      text: 'Personal voice assistant for Mac. Sees your screen and explains with pointers and drawings. Next: voice, text, and visuals together in real time, so making software feels like working with a buddy.',
       source: {
-        label: 'View repo on GitHub →',
+        label: 'View on GitHub',
+        href: 'https://github.com/Adityalingwal/umi',
+      },
+    },
+    {
+      id: 'stayfree',
+      name: 'StayFree',
+      category: 'OFFLINE DICTATION FOR MAC',
+      statusLabel: 'Shipped',
+      text: "Hold a key, speak English or Hinglish, text lands in your app in 200–300 ms. Runs on an 80 MB on-device model, 2–4x faster than the cloud API. Also fine-tuned Llama 3.1 to clean up the dictation. Wasn't good enough, so didn't use it.",
+      source: {
+        label: 'View on GitHub',
         href: 'https://github.com/Adityalingwal/Stayfree',
       },
     },
     {
-      id: 'brand-visibility',
-      specimen: 'Specimen 02',
-      name: 'AI Brand Visibility',
-      category: 'AI SEO',
-      statusLabel: 'Live on Apify',
-      accent: 'mint',
-      what: [
-        { text: 'Checks whether ' },
-        { text: 'ChatGPT and Gemini', keyword: 'blue' as KeywordColor },
-        { text: ' recommend your brand — or your competitors’.' },
-      ],
-      features: [
-        [
-          {
-            text: 'Asks both platforms real questions about your brand, then detects where and how it gets mentioned.',
-          },
-        ],
-        [
-          {
-            text: 'Compares up to 5 competitors — who gets mentioned more, who ranks higher, and where your brand is missing.',
-          },
-        ],
-        [{ text: 'Live as a paid actor on the Apify Store — results export to JSON, CSV or Excel.' }],
-      ],
-      measured: [
-        { value: '106', caption: 'store users' },
-        { value: '100%', caption: 'run success rate' },
-        { value: '4.17★', caption: 'user rating' },
-      ],
-      stack: ['Apify SDK', 'Python', 'LLM APIs'],
+      id: 'fusion',
+      name: 'Fusion',
+      category: 'CLAUDE CODE PLUGIN',
+      statusLabel: 'Daily driver',
+      text: "While working through a problem with one model, it misses certain things. So I made a Claude Code plugin where Claude and GPT models plan together to solve it. It's my daily driver now. Planning on adding the Gemini models.",
       source: {
-        label: 'View on Apify Store →',
+        label: 'View on GitHub',
+        href: 'https://github.com/Adityalingwal/Fusion',
+      },
+    },
+    {
+      id: 'brand-visibility',
+      name: 'AI Brand Visibility',
+      category: 'APIFY ACTOR',
+      statusLabel: 'Paused',
+      text: 'Built it for an Apify hackathon, back when AI visibility was trending. Checks if a brand shows up in answers from OpenAI and Gemini. 112 people found it on their own, zero marketing. Made $30 from it. Paused now, ran out of API credits.',
+      source: {
+        label: 'View on Apify Store',
         href: 'https://apify.com/adityalingwal/ai-brand-visibility',
       },
     },
