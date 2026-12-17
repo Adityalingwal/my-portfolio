@@ -50,7 +50,7 @@ export const projectsContent: ProjectsContent = {
       name: 'StayFree',
       category: 'OFFLINE DICTATION FOR MAC',
       statusLabel: 'Shipped',
-      text: "Hold a key, speak English or Hinglish, text lands in your app in 200–300 ms. Runs on an 80 MB on-device model, 2–4x faster than the cloud API. Also fine-tuned Llama 3.1 to clean up the dictation. Wasn't good enough, so didn't use it.",
+      text: "Hold a key, speak English or Hinglish, text lands in your app in 200–300 ms. Runs on an 80 MB on-device model, 2–4x faster than the cloud API. Also fine-tuned Llama 3.1 to clean up the dictation, but the fine-tuned model wasn't good enough, so didn't use it.",
       source: {
         label: 'View on GitHub',
         href: 'https://github.com/Adityalingwal/Stayfree',
