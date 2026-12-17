@@ -687,8 +687,9 @@ header {
   border-radius: 99px;
   background: theme('colors.orange');
 }
+/* Green dot: the site's deeper mint (same as .keyword-mint text), so it reads at 7px. */
 .live-pill .dot.dot-green {
-  background: theme('colors.mint');
+  background: #2f7d5a;
 }
 .sheet-body {
   margin: 0;
