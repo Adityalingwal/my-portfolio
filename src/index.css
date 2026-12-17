@@ -325,9 +325,31 @@ header {
 .about-body .fusion-repo-link {
   display: inline;
   margin-top: 0;
+  font-size: inherit;
+  line-height: inherit;
 }
 .about-status {
   margin: 24px 0 0;
+}
+/* Desktop: About is one paragraph now, so the body text is set bigger to hold
+   the page next to the big lead line (phone keeps its own size). */
+@media (min-width: 861px) {
+  .about-body {
+    font-size: clamp(21px, 2.15vw, 30px);
+    line-height: 1.55;
+  }
+  .about-status {
+    margin-top: 32px;
+  }
+  .about-status .live-pill {
+    font-size: 13px;
+    gap: 9px;
+    padding: 8px 16px;
+  }
+  .about-status .live-pill .dot {
+    width: 8px;
+    height: 8px;
+  }
 }
 .cta-row {
   display: flex;

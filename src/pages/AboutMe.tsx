@@ -17,7 +17,14 @@ export default function AboutMe() {
 
           <p className="about-body">
             {aboutContent.bodyPrefix}
-            <span className="keyword keyword-blue">{aboutContent.bodyKeyword}</span>
+            <a
+              className="keyword keyword-blue"
+              href={aboutContent.umiHref}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {aboutContent.bodyKeyword}
+            </a>
             {aboutContent.bodySuffix}
             <a
               className="fusion-repo-link"
