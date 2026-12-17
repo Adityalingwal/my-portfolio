@@ -25,7 +25,7 @@ export const aboutContent: AboutContent = {
     'These days, figuring out a new interface to work with AI, where voice, text, and visuals come together. Progress so far: ',
   bodyKeyword: 'Umi',
   bodySuffix:
-    ', a personal voice assistant for your Mac. Ask about anything on your screen, and it explains with voice, pointers, and drawings. ',
+    ', a personal voice assistant for Mac. Ask about anything on your screen, and it explains with voice, pointers, and drawings. ',
   umiLinkLabel: 'See Umi on GitHub',
   umiHref: 'https://github.com/Adityalingwal/umi',
   status: 'OPEN TO AI ENGINEER ROLES',
