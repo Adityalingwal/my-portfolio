@@ -1,13 +1,224 @@
 <!doctype html>
+<!--
+  Aditya Lingwal: one-page portfolio.
+  Plain HTML and CSS, with two small scripts (src/main.ts): click-to-copy email and the hover
+  highlight on project names. No framework. The only external request is the Switzer font.
+-->
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Aditya Lingwal</title>
+    <meta name="description" content="Aditya Lingwal, AI engineer." />
+    <link rel="canonical" href="https://www.adityalingwal.com/" />
+    <!-- Link preview card (LinkedIn, X, WhatsApp, Slack). Addresses here must be absolute. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aditya Lingwal" />
+    <meta property="og:url" content="https://www.adityalingwal.com/" />
+    <meta property="og:title" content="Aditya Lingwal" />
+    <meta property="og:description" content="AI engineer" />
+    <meta property="og:image" content="https://www.adityalingwal.com/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aditya Lingwal, AI engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="mark-github" viewBox="0 0 16 16">
+        <path
+          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+        />
+      </symbol>
+    </svg>
+
+    <main class="page">
+      <header class="intro">
+        <div class="intro__top">
+          <h1 class="intro__name">Aditya Lingwal</h1>
+          <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to AI roles</p>
+        </div>
+        <p class="intro__role">AI engineer</p>
+        <p class="intro__about measure">
+          I love designing and building AI products. These days, figuring out a new interface to
+          work with AI, where voice, text, and visuals come together. Progress so far:
+          <a class="link" href="https://github.com/Adityalingwal/umi" target="_blank" rel="noopener"
+            >Umi</a
+          >
+        </p>
+      </header>
+
+      <section class="section" aria-labelledby="work-title">
+        <h2 class="section__label" id="work-title">Work Experience</h2>
+        <article class="job">
+          <div class="job__head">
+            <h3 class="job__title">
+              Founding Engineer
+              <span class="job__org"
+                >·
+                <a
+                  class="link"
+                  href="https://www.linkedin.com/company/arkaai/"
+                  target="_blank"
+                  rel="noopener"
+                  >Arka AI</a
+                ></span
+              >
+            </h3>
+            <p class="job__dates">Oct 2024 – Jul 2026</p>
+          </div>
+          <p class="job__summary measure">
+            Built the end-to-end pipeline for voice agents that handled visa enquiries for
+            immigration law firms. It included a multi-agent system, caller memory, and evals on
+            production calls.
+          </p>
+        </article>
+        <article class="job">
+          <div class="job__head">
+            <h3 class="job__title">
+              Full-stack Developer intern <span class="job__org">· Shipstation.ai</span>
+            </h3>
+            <p class="job__dates">Aug – Sep 2024</p>
+          </div>
+          <p class="job__summary measure">
+            Started my journey here as a newbie. Spent a month integrating PayPal payments, was
+            nervous the whole time, but it worked in the end.
+          </p>
+        </article>
+      </section>
+
+      <section class="section pill-group" aria-labelledby="projects-title">
+        <h2 class="section__label" id="projects-title">Personal Projects</h2>
+        <ul role="list">
+          <li class="project">
+            <a
+              class="project__name pill"
+              href="https://github.com/Adityalingwal/umi"
+              target="_blank"
+              rel="noopener"
+              >Umi</a
+            >
+            <p class="project__detail">
+              Personal voice assistant for Mac. Sees your screen and explains with pointers and
+              drawings.
+            </p>
+            <a
+              class="project__mark"
+              href="https://github.com/Adityalingwal/umi"
+              target="_blank"
+              rel="noopener"
+              aria-hidden="true"
+              tabindex="-1"
+              ><svg viewBox="0 0 16 16" focusable="false"><use href="#mark-github" /></svg
+            ></a>
+          </li>
+          <li class="project">
+            <a
+              class="project__name pill"
+              href="https://github.com/Adityalingwal/Stayfree"
+              target="_blank"
+              rel="noopener"
+              >StayFree</a
+            >
+            <p class="project__detail">
+              Offline dictation for Mac. Hold a key, speak English or Hinglish, text lands in your
+              app in 200–300 ms.
+            </p>
+            <a
+              class="project__mark"
+              href="https://github.com/Adityalingwal/Stayfree"
+              target="_blank"
+              rel="noopener"
+              aria-hidden="true"
+              tabindex="-1"
+              ><svg viewBox="0 0 16 16" focusable="false"><use href="#mark-github" /></svg
+            ></a>
+          </li>
+          <li class="project">
+            <a
+              class="project__name pill"
+              href="https://github.com/Adityalingwal/fine-tuning-llama-3.1-dictation-formatter"
+              target="_blank"
+              rel="noopener"
+              >LoRA fine-tuning</a
+            >
+            <p class="project__detail">
+              Fine-tuned Llama 3.1 8B to turn raw English and Hinglish dictation into clean,
+              formatted text.
+            </p>
+            <a
+              class="project__mark"
+              href="https://github.com/Adityalingwal/fine-tuning-llama-3.1-dictation-formatter"
+              target="_blank"
+              rel="noopener"
+              aria-hidden="true"
+              tabindex="-1"
+              ><svg viewBox="0 0 16 16" focusable="false"><use href="#mark-github" /></svg
+            ></a>
+          </li>
+          <li class="project">
+            <a
+              class="project__name pill"
+              href="https://github.com/Adityalingwal/Fusion"
+              target="_blank"
+              rel="noopener"
+              >Fusion</a
+            >
+            <p class="project__detail">
+              A Claude Code plugin where Claude and GPT models plan your hard tasks together.
+            </p>
+            <a
+              class="project__mark"
+              href="https://github.com/Adityalingwal/Fusion"
+              target="_blank"
+              rel="noopener"
+              aria-hidden="true"
+              tabindex="-1"
+              ><svg viewBox="0 0 16 16" focusable="false"><use href="#mark-github" /></svg
+            ></a>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="contact">
+        <span class="copy">
+          <button
+            class="link copy__button"
+            type="button"
+            data-copy="lingwaladitya82@gmail.com"
+            aria-describedby="copy-tip"
+          >
+            Email
+          </button>
+          <span class="copy__tip" id="copy-tip" role="tooltip" data-copied-text="Copied"
+            >Click to copy email</span
+          >
+          <span class="visually-hidden" role="status"></span>
+        </span>
+        <a
+          class="link"
+          href="https://www.linkedin.com/in/aditya-lingwal/"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn</a
+        >
+        <a class="link" href="https://x.com/lingwal_aditya" target="_blank" rel="noopener">X</a>
+        <a class="link" href="https://github.com/Adityalingwal" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

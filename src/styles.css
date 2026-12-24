@@ -1,0 +1,577 @@
+/*
+  Styles for the one-page portfolio (index.html).
+  Dark only, one font (Switzer), no framework. Sizes, colours and timings are tokens in :root.
+*/
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* The page is dark only: it never follows the system theme. */
+  color-scheme: dark;
+
+  --color-bg: #171716;
+  --color-text: #ededed;
+  --color-muted: #a1a1a1;
+  --color-status: #22a565;
+  --color-underline: color-mix(in srgb, var(--color-text) 36%, var(--color-bg));
+
+  /* Raised surface: the highlight behind a hovered name, and the tooltip. */
+  --surface-fill: linear-gradient(#272726, #20201f);
+  --surface-line: #333331;
+  --surface-shadow:
+    inset 0 2px 4px #ffffff0d, inset 0 -4px 4px #ffffff03, inset 0 -4px 16px #ffffff05,
+    inset 0 4px 10px #00000024, 0 4px 14px -10px #00000099, 0 11px 28px -10px #00000052;
+  --surface-radius: 9999px;
+
+  --font-sans: 'Switzer', system-ui, sans-serif;
+  --text-title: 32px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --leading: 1.6;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 32px;
+  --space-4: 64px;
+
+  --page-width: 720px;
+  --page-gutter: 24px;
+  --page-top: 96px;
+  --measure: 560px; /* paragraphs never run wider than this */
+
+  /* Room around a highlighted name. */
+  --pill-pad-block: var(--space-1);
+  --pill-pad-inline: var(--space-2);
+  --tap-pad: 11px; /* grows a 22px text line into a 44px touch target */
+  --tap-size: 44px;
+  --focus-gap: 3px;
+  --tip-rise: 4px; /* distance the tooltip travels up as it appears */
+
+  --duration-link: 0.15s;
+  --duration-mark: 0.2s;
+  --duration-surface-in: 0.25s;
+  --duration-surface-out: 0.3s;
+  --duration-tip: 0.15s;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font: 400 var(--text-body) / var(--leading) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: var(--focus-gap);
+  border-radius: 4px;
+}
+
+.sprite {
+  position: absolute;
+}
+
+/* For text that only screen readers should get. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Page ---------- */
+.page {
+  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding: var(--page-top) var(--page-gutter) var(--space-4);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+/* ---------- Intro ---------- */
+.intro__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+.intro__name {
+  color: var(--color-text);
+  font-size: var(--text-title);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.intro__role {
+  margin-top: var(--space-1);
+}
+
+.intro__about {
+  margin-top: var(--space-3);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.status__dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-status);
+}
+
+/* A soft ring that pulses out of the dot. It only exists when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  .status__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-status);
+    animation: status-blip 2s ease-out infinite;
+  }
+}
+
+@keyframes status-blip {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  margin-top: var(--space-4);
+}
+
+.section__label {
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-body);
+  font-weight: 400;
+}
+
+/* ---------- Work ---------- */
+.job + .job {
+  margin-top: var(--space-3);
+}
+
+.job__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-2);
+  align-items: baseline;
+}
+
+.job__title {
+  color: var(--color-text);
+  font-size: var(--text-body);
+  font-weight: 500;
+}
+
+.job__org {
+  font-weight: 400;
+}
+
+/* A company link rests in the muted colour, so hovering it visibly lights it up.
+   (Declared before the link hover rules on purpose: same specificity, later rule wins.) */
+.job__org .link {
+  color: var(--color-muted);
+}
+
+.job__dates {
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.job__summary {
+  margin-top: var(--space-1);
+}
+
+/* ---------- Text links ---------- */
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-underline);
+  text-underline-offset: 3px;
+  transition:
+    color var(--duration-link) ease-out,
+    text-decoration-color var(--duration-link) ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link:focus-visible,
+.link:active {
+  color: var(--color-text);
+  text-decoration-color: currentColor;
+}
+
+/* Touch screens keep :hover stuck after a tap, so hover styles are for real pointers only. */
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-text);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* A link inside running text is only as tall as its letters. On touch screens an invisible box
+   around it makes a full-size target, and the text itself does not move. */
+@media (pointer: coarse) {
+  .intro__about .link,
+  .job__org .link {
+    position: relative;
+  }
+
+  .intro__about .link::after,
+  .job__org .link::after {
+    content: '';
+    position: absolute;
+    inset: 50% calc(-1 * var(--space-1)) auto;
+    height: var(--tap-size);
+    translate: 0 -50%;
+  }
+}
+
+/* ---------- Highlighted names: one shared surface that glides between them ---------- */
+.pill-group {
+  /* Positioning context for the surface, and a stacking scope that keeps it behind this section's text. */
+  position: relative;
+  isolation: isolate;
+}
+
+/* The link keeps its own box, so no text moves. Its padded box, the area that reacts to the
+   pointer and that the surface fills, is the ::after. */
+.pill {
+  position: relative;
+}
+
+.pill::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--pill-pad-block)) calc(-1 * var(--pill-pad-inline));
+  border-radius: var(--surface-radius);
+}
+
+/* The focus ring takes the shape of the padded box. */
+.pill:focus-visible {
+  outline: 0;
+}
+
+.pill:focus-visible::after {
+  outline: 2px solid var(--color-text);
+}
+
+/* The surface itself. Script creates it and drives its position and transform. */
+.glide {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  perspective: 1400px;
+  pointer-events: none;
+}
+
+.glide__surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border: 1px solid var(--surface-line);
+  border-radius: var(--surface-radius);
+  background: var(--surface-fill);
+  box-shadow: var(--surface-shadow);
+  opacity: 0;
+  transition: opacity var(--duration-surface-out) ease-out;
+  will-change: transform, opacity;
+}
+
+.glide__surface.is-visible {
+  opacity: 1;
+  transition-duration: var(--duration-surface-in);
+}
+
+/* With reduced motion the surface appears and disappears in place (script also skips the glide). */
+@media (prefers-reduced-motion: reduce) {
+  .glide__surface {
+    transition: none;
+  }
+}
+
+/* ---------- Personal projects ---------- */
+/* One row: name (the link) | detail | GitHub mark. */
+.project {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) 32px;
+  column-gap: var(--space-2);
+  align-items: baseline;
+  padding-block: var(--space-1);
+}
+
+.project__name {
+  /* Only as wide as the name, so the highlight hugs it. */
+  justify-self: start;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A second, pointer-only way to the same repository; the name is the one keyboard stop.
+   The box is one text line tall (rounded up) so the mark centres on the first line,
+   and the padding grows it to a 44px target without moving the icon. */
+.project__mark {
+  display: flex;
+  align-self: start;
+  justify-content: flex-end;
+  align-items: center;
+  box-sizing: content-box;
+  height: 26px;
+  margin: -9px -6px;
+  padding: 9px 6px;
+  color: inherit;
+  transition: color var(--duration-mark) ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.project__mark svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* The mark lights up with its own project's name, and on its own. */
+.project__name:focus-visible ~ .project__mark,
+.project__name:active ~ .project__mark,
+.project__mark:active {
+  color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .project__name:hover ~ .project__mark,
+  .project__mark:hover {
+    color: var(--color-text);
+  }
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  font-size: var(--text-small);
+}
+
+/* Padding makes a 44px touch target; the matching negative margin keeps the layout unchanged. */
+.contact .link {
+  margin: calc(-1 * var(--tap-pad));
+  padding: var(--tap-pad);
+}
+
+/* Pull the focus ring back in so it hugs the word, not the touch target. */
+.contact .link:focus-visible {
+  outline-offset: calc(var(--focus-gap) - var(--tap-pad));
+}
+
+/* Anchor for the tooltip: exactly as big as the word "Email". */
+.copy {
+  position: relative;
+  display: flex;
+}
+
+.copy__button {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.copy__tip {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--surface-line);
+  border-radius: var(--surface-radius);
+  background: var(--surface-fill);
+  color: var(--color-text);
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  /* Hidden, not just transparent: the hint stays out of the page text until it is shown. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--tip-rise));
+  transition:
+    opacity var(--duration-tip) ease-out,
+    transform var(--duration-tip) ease-out,
+    visibility 0s linear var(--duration-tip);
+}
+
+.copy__button:focus-visible + .copy__tip,
+.copy[data-state='copied'] .copy__tip {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) {
+  .copy:hover .copy__tip {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+/* After the confirmation, or after Escape, the tooltip stays closed until the pointer or focus
+   leaves. Placed after the hover and focus rules, and one class more specific, so it wins. */
+.copy[data-state='done'] .copy__button + .copy__tip {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--tip-rise));
+  transition-delay: 0s, 0s, var(--duration-tip);
+}
+
+/* With reduced motion the tooltip fades in place. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tip-rise: 0px;
+  }
+}
+
+/* Invisible field used by the clipboard fallback. It sits inside the viewport, so selecting
+   it never scrolls the page; 16px stops iOS zooming in on focus. */
+.clipboard-proxy {
+  position: fixed;
+  top: 0;
+  left: 0;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Phone: everything stacks ---------- */
+@media (max-width: 640px) {
+  .page {
+    padding-top: 72px;
+  }
+
+  /* Reading order at the top becomes: name, role, status. */
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .intro__top {
+    display: contents;
+  }
+
+  .intro__role {
+    order: 1;
+  }
+
+  .status {
+    order: 2;
+    margin-top: 12px;
+  }
+
+  .intro__about {
+    order: 3;
+  }
+
+  /* Dates drop under the job title. */
+  .job__head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  /* Keep "· Company" together when the title wraps. */
+  .job__org {
+    white-space: nowrap;
+  }
+
+  /* Name and mark on the first line, detail under them at full width. */
+  .project {
+    grid-template-columns: minmax(0, 1fr) 32px;
+    row-gap: 2px;
+    align-items: center;
+    padding-block: 12px;
+  }
+
+  .project__detail {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .project__mark {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .contact {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+  }
+}
+
+/* Touch phones: both links of a project grow to a 44px tall target. The extra height goes
+   above, into the space between projects, so neither box covers the detail line below. */
+@media (max-width: 640px) and (hover: none) {
+  .project__name::after {
+    inset-block: -17px -2px;
+  }
+
+  .project__mark {
+    margin-block: -16px -2px;
+    padding-block: 16px 2px;
+  }
+}
