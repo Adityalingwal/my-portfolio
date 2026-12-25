@@ -1,27 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" color="#34343a"><style>svg{color:#34343a}@media (prefers-color-scheme:dark){svg{color:#ececf0}}</style><defs>
-<filter id="p0line" filterUnits="userSpaceOnUse" x="-24" y="-24" width="176" height="176" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4.6" result="gb"/><feColorMatrix in="gb" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 30 -15" result="A"/>
-<feGaussianBlur in="A" stdDeviation="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 30 -24.6" result="In"/>
-<feComposite in="A" in2="In" operator="out" result="ring"/>
-<feTurbulence type="fractalNoise" baseFrequency=".014" numOctaves="1" seed="3" result="w1"/>
-<feDisplacementMap in="ring" in2="w1" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="r1"/>
-<feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="1" seed="11" result="w2"/>
-<feDisplacementMap in="ring" in2="w2" scale="2.6" xChannelSelector="G" yChannelSelector="R"/><feComponentTransfer result="r2"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
-<feMerge result="both"><feMergeNode in="r1"/><feMergeNode in="r2"/></feMerge>
-<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -.55" result="grain"/>
-<feComposite in="both" in2="grain" operator="in" result="lines"/>
-<feFlood flood-color="currentColor"/><feComposite in2="lines" operator="in"/>
-</filter>
-<filter id="p0shade" filterUnits="userSpaceOnUse" x="-24" y="-24" width="176" height="176" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4.6" result="gb"/><feColorMatrix in="gb" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 30 -15" result="A"/>
-<feComponentTransfer in="A"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feOffset dx="-8" dy="-10"/><feGaussianBlur stdDeviation="2.6"/>
-<feComposite in2="A" operator="in"/>
-</filter>
-<filter id="p0rough" filterUnits="userSpaceOnUse" x="-24" y="-24" width="176" height="176" color-interpolation-filters="sRGB">
-<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="w"/>
-<feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
-<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -.6" result="grain"/>
-<feComposite in="d" in2="grain" operator="in"/>
-</filter>
-<pattern id="p0hatch" patternUnits="userSpaceOnUse" width="3.4" height="3.4" patternTransform="rotate(-38)"><line x1="0" y1="1.7" x2="3.4" y2="1.7" stroke="currentColor" stroke-width=".75"/></pattern>
-<mask id="p0m" maskUnits="userSpaceOnUse" x="-24" y="-24" width="176" height="176"><g filter="url(#p0shade)"><path d="M62 26 L36 98" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round"/><circle cx="101.4" cy="92" r="11"/><path d="M101.4 92 L45 85" fill="none" stroke="#000" stroke-width="11" stroke-linecap="round"/></g><g filter="url(#p0shade)"><path d="M82.5 39.8 L93.6 70.4" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round"/></g></mask></defs>
-<g filter="url(#p0rough)" opacity=".75"><rect x="-24" y="-24" width="176" height="176" fill="url(#p0hatch)" mask="url(#p0m)"/></g>
-<g filter="url(#p0line)"><path d="M62 26 L36 98" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round"/><circle cx="101.4" cy="92" r="11"/><path d="M101.4 92 L45 85" fill="none" stroke="#000" stroke-width="11" stroke-linecap="round"/></g><g filter="url(#p0line)"><path d="M82.5 39.8 L93.6 70.4" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round"/></g></svg>
+<!--
+  Tab icon: the pencil A, filled in so it survives at 16px.
+  A light A with a dark rim, so it shows on a dark tab (the light fill) and on a light tab (the rim).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 6 112 112">
+  <defs>
+    <!-- Pencil look: slightly wobbly edges, then fine grain knocked out of the fill. -->
+    <filter id="pencil" filterUnits="userSpaceOnUse" x="-10" y="-10" width="148" height="148" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" xChannelSelector="R" yChannelSelector="G" result="shape" />
+      <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="9" />
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -.35" result="grain" />
+      <feComposite in="shape" in2="grain" operator="in" />
+    </filter>
+  </defs>
+  <g fill="none" stroke="#171716" stroke-linecap="round">
+    <path d="M62 26 L36 98" stroke-width="34" />
+    <path d="M101.4 92 L45 85" stroke-width="21" />
+    <path d="M82.5 39.8 L93.6 70.4" stroke-width="26" />
+    <circle cx="101.4" cy="92" r="16" fill="#171716" stroke="none" />
+  </g>
+  <g filter="url(#pencil)" fill="none" stroke="#ececf0" stroke-linecap="round">
+    <path d="M62 26 L36 98" stroke-width="24" />
+    <path d="M101.4 92 L45 85" stroke-width="11" />
+    <path d="M82.5 39.8 L93.6 70.4" stroke-width="16" />
+    <circle cx="101.4" cy="92" r="11" fill="#ececf0" stroke="none" />
+  </g>
+</svg>
