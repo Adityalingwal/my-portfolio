@@ -3,6 +3,24 @@
   Dark only, one font (Switzer), no framework. Sizes, colours and timings are tokens in :root.
 */
 
+/* ---------- Font ---------- */
+/* Switzer by Indian Type Foundry, served from this site. The files are the originals from Fontshare. */
+@font-face {
+  font-family: 'Switzer';
+  src: url('./fonts/switzer-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('./fonts/switzer-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------- Design tokens ---------- */
 :root {
   /* The page is dark only: it never follows the system theme. */
