@@ -31,6 +31,8 @@
   --color-muted: #a1a1a1;
   --color-status: #22a565;
   --color-underline: color-mix(in srgb, var(--color-text) 36%, var(--color-bg));
+  /* Behind selected text: the text colour at 20% over the page, so no new colour appears. */
+  --color-selection: color-mix(in srgb, var(--color-text) 20%, var(--color-bg));
 
   /* Raised surface: the highlight behind a hovered name, and the tooltip. */
   --surface-fill: linear-gradient(#272726, #20201f);
@@ -103,6 +105,11 @@ ul {
 ul {
   padding: 0;
   list-style: none;
+}
+
+/* Selected text keeps its own colour; only the background changes from the system blue. */
+::selection {
+  background: var(--color-selection);
 }
 
 :focus-visible {
