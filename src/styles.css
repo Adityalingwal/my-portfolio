@@ -107,6 +107,11 @@ ul {
   list-style: none;
 }
 
+/* A paragraph never ends on one stranded word; it showed at phone width. */
+p {
+  text-wrap: pretty;
+}
+
 /* Selected text keeps its own colour; only the background changes from the system blue. */
 ::selection {
   background: var(--color-selection);
